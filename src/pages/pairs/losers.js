@@ -1,7 +1,7 @@
 import { AppShell, LosersList } from "app/components";
 import { getApollo, getLosers, losersQuery, useInterval } from "app/core";
 
-import { Container, Pagination } from "@material-ui/core"; // اضافه کردن Pagination
+import { Container, Pagination } from "@material-ui/core";
 import Head from "next/head";
 import React, { useState, useMemo } from "react";
 import { useQuery } from "@apollo/client";
@@ -16,7 +16,6 @@ function LosersPage() {
     getLosers();
   }, 60000);
 
-  // فیلتر کردن pairs منفی
   const filteredPairs = useMemo(() => {
     if (!data?.pairs) return [];
     return data.pairs.filter((pair) => {

@@ -6,7 +6,7 @@ import Head from "next/head";
 import React, { useState, useMemo } from "react";
 import { useQuery } from "@apollo/client";
 
-const ITEMS_PER_PAGE = 10; // تعداد آیتم‌ها در هر صفحه
+const ITEMS_PER_PAGE = 10; 
 
 function LosersPage() {
   const { data } = useQuery(losersQuery);
@@ -26,7 +26,6 @@ function LosersPage() {
     });
   }, [data]);
 
-  // محاسبه داده‌های صفحه جاری
   const paginatedPairs = useMemo(() => {
     const startIndex = (page - 1) * ITEMS_PER_PAGE;
     return filteredPairs.slice(startIndex, startIndex + ITEMS_PER_PAGE);
